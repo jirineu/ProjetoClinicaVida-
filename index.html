@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Trava o zoom da tela -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>SISTEMA CLÍNICA VIDA+ | Gestão Médica</title>
     
     <!-- Google Fonts: Plus Jakarta Sans -->
@@ -24,70 +25,48 @@
             --primary-light: #e0f2fe;
             --teal-accent: #0d9488;
             --bg-app: #f1f5f9;
-            --sidebar-width: 270px;
             --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
         }
 
-        body {
+        html, body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-app);
             color: #1e293b;
             overflow-x: hidden;
+            touch-action: pan-x pan-y;
+            -webkit-text-size-adjust: 100%;
         }
 
-        /* Layout Principal com Sidebar Responsiva */
-        .app-wrapper {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        /* Sidebar Desktop */
-        .sidebar-desktop {
-            width: var(--sidebar-width);
-            background: #ffffff;
-            border-right: 1px solid #e2e8f0;
-            position: fixed;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            z-index: 1000;
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
             padding: 1.5rem 1rem;
+        }
+
+        /* Header Superior */
+        .app-topbar {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 0.85rem 1.25rem;
+            margin-bottom: 1.5rem;
+            border-radius: 14px;
+            box-shadow: var(--card-shadow);
             display: flex;
-            flex-direction: column;
-            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.02);
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .main-content {
-            flex: 1;
-            margin-left: var(--sidebar-width);
-            padding: 2rem;
-            max-width: 1400px;
-        }
-
-        @media (max-width: 991.98px) {
-            .sidebar-desktop {
-                display: none;
-            }
-            .main-content {
-                margin-left: 0;
-                padding: 1rem;
-            }
-        }
-
-        /* Logo / Brand */
         .brand-logo {
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            font-size: 1.35rem;
+            font-size: 1.25rem;
             font-weight: 700;
             color: var(--primary-medical);
             text-decoration: none;
             border: none;
             background: none;
-            padding: 0.5rem 0.75rem;
-            width: 100%;
-            text-align: left;
+            padding: 0;
             transition: opacity 0.2s;
         }
 
@@ -97,57 +76,94 @@
         }
 
         .brand-icon-box {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             border-radius: 10px;
             background: linear-gradient(135deg, var(--primary-medical), var(--teal-accent));
             color: white;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
         }
 
-        /* Botões de Navegação */
+        /* Menu Pop-up Lateral com Fundo Desfocado */
+        .popup-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.35);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 1040;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
+            padding: 1rem;
+            animation: fadeIn 0.18s ease-out;
+        }
+
+        .popup-side-menu {
+            width: 280px;
+            max-width: 88vw;
+            max-height: calc(100vh - 2rem);
+            overflow-y: auto;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 1.15rem;
+            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.22);
+            animation: slideInRight 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(18px) scale(0.98); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+
+        /* Botões de Navegação no Pop-up */
         .nav-section-label {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             color: #94a3b8;
-            padding: 0 0.85rem;
-            margin-top: 1.25rem;
-            margin-bottom: 0.5rem;
+            padding: 0 0.65rem;
+            margin-top: 0.85rem;
+            margin-bottom: 0.35rem;
         }
 
         .nav-menu-btn {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.7rem;
             width: 100%;
-            padding: 0.7rem 0.9rem;
-            margin-bottom: 0.25rem;
+            padding: 0.6rem 0.75rem;
+            margin-bottom: 0.2rem;
             border-radius: 10px;
             border: none;
             background: transparent;
             color: #475569;
             font-weight: 500;
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             text-align: left;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
         }
 
         .nav-menu-btn i {
-            font-size: 1.1rem;
-            width: 22px;
+            font-size: 1.05rem;
+            width: 20px;
             text-align: center;
         }
 
         .nav-menu-btn:hover {
             background-color: #f8fafc;
             color: var(--primary-medical);
-            transform: translateX(3px);
         }
 
         .nav-menu-btn.active {
@@ -169,18 +185,42 @@
             color: #ffffff;
         }
 
+        /* Botão Pequeno de Emergência */
+        .btn-emergency-compact {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background-color: #dc2626;
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 0.45rem 0.95rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+            transition: all 0.18s ease;
+        }
+
+        .btn-emergency-compact:hover {
+            background-color: #b91c1c;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
         /* Cards Modernos */
         .card-modern {
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 16px;
             box-shadow: var(--card-shadow);
-            padding: 1.75rem;
+            padding: 1.5rem;
         }
 
         .section-header {
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
             gap: 0.75rem;
             margin-bottom: 1.5rem;
             padding-bottom: 1rem;
@@ -190,18 +230,18 @@
         .section-header h4 {
             margin: 0;
             font-weight: 700;
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             color: #0f172a;
         }
 
         .header-badge-icon {
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
+            font-size: 1.2rem;
         }
 
         /* KPI Cards Dashboard */
@@ -209,16 +249,10 @@
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 14px;
-            padding: 1.5rem;
+            padding: 1.35rem;
             height: 100%;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
             position: relative;
             overflow: hidden;
-        }
-
-        .kpi-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
         }
 
         .kpi-card::before {
@@ -234,46 +268,122 @@
         .kpi-card.kpi-teal::before { background-color: var(--teal-accent); }
 
         .kpi-icon {
-            width: 48px;
-            height: 48px;
+            width: 44px;
+            height: 44px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            font-size: 1.35rem;
         }
 
-        /* Banner Emergência */
-        .emergency-banner {
-            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-            border: none;
-            border-radius: 14px;
-            color: white;
-            padding: 1.25rem 1.5rem;
-            transition: all 0.2s ease;
-            box-shadow: 0 8px 20px -4px rgba(220, 38, 38, 0.35);
-        }
-
-        .emergency-banner:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px -4px rgba(220, 38, 38, 0.45);
-            color: white;
-        }
-
-        /* Formulários */
-        .form-control, .form-select {
+        /* Formulários & Caixas de Seleção Customizadas (Sem Select Padrão) */
+        .form-control {
             border-radius: 10px;
             border: 1px solid #cbd5e1;
             padding: 0.65rem 0.95rem;
-            font-size: 0.95rem;
+            font-size: 16px; /* Evita auto-zoom no iOS/Android */
             background-color: #f8fafc;
             transition: all 0.2s;
         }
 
-        .form-control:focus, .form-select:focus {
+        .form-control:focus {
             background-color: #ffffff;
             border-color: var(--primary-medical);
             box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .custom-select-trigger {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            padding: 0.68rem 0.95rem;
+            font-size: 0.95rem;
+            background-color: #f8fafc;
+            color: #1e293b;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .custom-select-trigger:hover {
+            border-color: var(--primary-medical);
+            background-color: #ffffff;
+        }
+
+        .custom-select-trigger.placeholder-text {
+            color: #64748b;
+        }
+
+        /* Pop-up Modal de Seleção */
+        .selector-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 1060;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            animation: fadeIn 0.15s ease-out;
+        }
+
+        .selector-modal-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 440px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+            overflow: hidden;
+        }
+
+        .selector-options-list {
+            overflow-y: auto;
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .selector-option-btn {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #1e293b;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            transition: all 0.15s ease;
+        }
+
+        .selector-option-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-medical);
+            color: var(--primary-dark);
+        }
+
+        .selector-option-btn.selected {
+            background: var(--primary-medical);
+            border-color: var(--primary-medical);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .selector-option-btn.selected small {
+            color: rgba(255, 255, 255, 0.85) !important;
         }
 
         .form-label-custom {
@@ -281,6 +391,14 @@
             font-weight: 600;
             color: #334155;
             margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        /* Container Estabilizado dos Gráficos (Evita Zoom/Layout Shift) */
+        .chart-box-fixed {
+            position: relative;
+            width: 100%;
+            height: 240px;
         }
 
         /* Cards de Agendamento e Listas */
@@ -290,34 +408,16 @@
             border-radius: 12px !important;
             background-color: #ffffff;
             padding: 1.1rem 1.25rem;
-            transition: all 0.2s;
-        }
-
-        .appointment-card:hover {
-            border-color: #cbd5e1;
-            border-left-color: var(--primary-medical);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
         }
 
         .patient-row {
             border: 1px solid #e2e8f0;
             border-radius: 12px !important;
             margin-bottom: 0.6rem;
-            padding: 1rem 1.25rem;
+            padding: 0.9rem 1.15rem;
             background: #ffffff;
         }
 
-        /* Topbar Mobile */
-        .mobile-topbar {
-            background: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 0.85rem 1rem;
-            margin-bottom: 1.25rem;
-            border-radius: 12px;
-            box-shadow: var(--card-shadow);
-        }
-
-        /* Botões Principais */
         .btn-medical {
             background-color: var(--primary-medical);
             border-color: var(--primary-medical);
@@ -412,7 +512,10 @@
                     chartRef.current = new Chart(ctx, {
                         type,
                         data,
-                        options,
+                        options: {
+                            ...options,
+                            maintainAspectRatio: false
+                        },
                     });
                 }
 
@@ -423,7 +526,11 @@
                 };
             }, [type, data, options]);
 
-            return <canvas id={chartId} ref={canvasRef} />;
+            return (
+                <div className="chart-box-fixed">
+                    <canvas id={chartId} ref={canvasRef} />
+                </div>
+            );
         });
         
         const checkPaymentStatus = (patient) => {
@@ -437,6 +544,13 @@
             const [consultas, setConsultas] = React.useState(initialConsultas);
             const [view, setView] = React.useState('menu');
             const [feedback, setFeedback] = React.useState('');
+            
+            // Controle do Menu Pop-up Lateral
+            const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+
+            // Controle do Pop-up de Seleção Customizado (Substitui <select> padrão)
+            const [activeSelector, setActiveSelector] = React.useState(null); // 'paciente' | 'medico' | 'horario' | null
+            const [selectorFilter, setSelectorFilter] = React.useState('');
             
             const [patientForm, setPatientForm] = React.useState({ nome: '', idade: '', telefone: '', documento: '' });
             
@@ -452,19 +566,11 @@
                     professorModal.show();
                 }
             }, []);
-
-            const closeOffcanvas = () => {
-                const offcanvasElement = document.getElementById('offcanvasMenu');
-                if (offcanvasElement && window.bootstrap) {
-                    const offcanvas = bootstrap.Offcanvas.getInstance(offcanvasElement) || new bootstrap.Offcanvas(offcanvasElement);
-                    offcanvas.hide();
-                }
-            };
             
             const handleNavigation = (targetView) => {
                 setFeedback('');
                 setView(targetView);
-                closeOffcanvas();
+                setIsMenuOpen(false);
             };
             
             const handlePatientFormChange = (e) => {
@@ -518,12 +624,14 @@
                 return (
                     <section className="card-modern">
                         <div className="section-header">
-                            <div className="header-badge-icon bg-danger bg-opacity-10 text-danger">
-                                <i className="bi bi-cash-stack"></i>
-                            </div>
-                            <div>
-                                <h4>Gerenciar Pagamentos</h4>
-                                <small className="text-muted">Controle financeiro e regularização de pacientes</small>
+                            <div className="d-flex align-items-center gap-3">
+                                <div className="header-badge-icon bg-danger bg-opacity-10 text-danger">
+                                    <i className="bi bi-cash-stack"></i>
+                                </div>
+                                <div>
+                                    <h4>Gerenciar Pagamentos</h4>
+                                    <small className="text-muted">Controle financeiro e regularização de pacientes</small>
+                                </div>
                             </div>
                         </div>
                         
@@ -646,6 +754,12 @@
 
             const handleScheduleChange = (e) => {
                 setScheduleForm({ ...scheduleForm, [e.target.name]: e.target.value });
+            };
+
+            const selectOptionValue = (field, value) => {
+                setScheduleForm(prev => ({ ...prev, [field]: value }));
+                setActiveSelector(null);
+                setSelectorFilter('');
             };
 
             const checkDoctorAvailability = (medicoId, data, horario) => {
@@ -779,22 +893,30 @@
                 return (
                     <section className="card-modern">
                         <div className="section-header">
-                            <div className="header-badge-icon bg-primary bg-opacity-10 text-primary">
-                                <i className="bi bi-grid-1x2-fill"></i>
+                            <div className="d-flex align-items-center gap-3">
+                                <div className="header-badge-icon bg-primary bg-opacity-10 text-primary">
+                                    <i className="bi bi-grid-1x2-fill"></i>
+                                </div>
+                                <div>
+                                    <h4>Dashboard Vida+</h4>
+                                    <small className="text-muted">Visão geral operacional da clínica</small>
+                                </div>
                             </div>
-                            <div>
-                                <h4>Dashboard Vida+</h4>
-                                <small className="text-muted">Visão geral operacional da clínica em tempo real</small>
-                            </div>
+
+                            {/* Botão de Emergência Pequeno (Apenas Coração + Emergência) */}
+                            <button className="btn-emergency-compact" onClick={() => handleNavigation('emergency')}>
+                                <i className="bi bi-heart-fill"></i>
+                                <span>Emergência</span>
+                            </button>
                         </div>
 
-                        <div className="row g-4">
+                        <div className="row g-3">
                             <div className="col-md-6">
                                 <div className="kpi-card kpi-blue">
-                                    <div className="d-flex justify-content-between align-items-start mb-3">
+                                    <div className="d-flex justify-content-between align-items-start mb-2">
                                         <div>
                                             <span className="text-muted small fw-semibold text-uppercase">Consultas Marcadas</span>
-                                            <h2 className="display-5 fw-bold text-dark mt-1 mb-0">{totalConsultas}</h2>
+                                            <h2 className="display-6 fw-bold text-dark mt-1 mb-0">{totalConsultas}</h2>
                                         </div>
                                         <div className="kpi-icon bg-primary bg-opacity-10 text-primary">
                                             <i className="bi bi-calendar2-check-fill"></i>
@@ -808,11 +930,11 @@
 
                             <div className="col-md-6">
                                 <div className="kpi-card kpi-teal">
-                                    <div className="d-flex justify-content-between align-items-start mb-3">
+                                    <div className="d-flex justify-content-between align-items-start mb-2">
                                         <div>
                                             <span className="text-muted small fw-semibold text-uppercase">Médicos Disponíveis (Hoje)</span>
-                                            <h2 className="display-5 fw-bold text-dark mt-1 mb-0">
-                                                {availableDoctorsCount} <span className="fs-5 text-muted fw-normal">de {totalDoctors}</span>
+                                            <h2 className="display-6 fw-bold text-dark mt-1 mb-0">
+                                                {availableDoctorsCount} <span className="fs-6 text-muted fw-normal">de {totalDoctors}</span>
                                             </h2>
                                         </div>
                                         <div className="kpi-icon" style={{ backgroundColor: '#ccfbf1', color: '#0d9488' }}>
@@ -824,21 +946,6 @@
                                     </p>
                                 </div>
                             </div>
-                            
-                            <div className="col-12 mt-4">
-                                <button className="btn emergency-banner w-100 d-flex align-items-center justify-content-between text-start" onClick={() => handleNavigation('emergency')}>
-                                    <div className="d-flex align-items-center gap-3">
-                                        <div className="bg-white bg-opacity-25 rounded-circle p-3 d-flex align-items-center justify-content-center">
-                                            <i className="bi bi-heart-pulse-fill fs-4 text-white"></i>
-                                        </div>
-                                        <div>
-                                            <h5 className="mb-1 fw-bold">Iniciar Atendimento de Emergência</h5>
-                                            <small className="text-white text-opacity-75">Admissão prioritária com verificação rápida de disponibilidade</small>
-                                        </div>
-                                    </div>
-                                    <i className="bi bi-arrow-right-circle fs-3 d-none d-sm-block"></i>
-                                </button>
-                            </div>
                         </div>
 
                         {/* Acesso Rápido aos Médicos */}
@@ -848,7 +955,7 @@
                                 {DOCTORS.map(doc => (
                                     <div key={doc.id} className="col-md-4">
                                         <div className="p-3 rounded-3 border bg-light d-flex align-items-center gap-3">
-                                            <div className="rounded-circle bg-white border d-flex align-items-center justify-content-center fw-bold text-primary" style={{ width: '42px', height: '42px' }}>
+                                            <div className="rounded-circle bg-white border d-flex align-items-center justify-content-center fw-bold text-primary" style={{ width: '40px', height: '40px' }}>
                                                 {doc.nome.split(' ')[1]?.[0] || 'M'}
                                             </div>
                                             <div>
@@ -867,12 +974,14 @@
             const renderRegisterForm = () => (
                 <section className="card-modern">
                     <div className="section-header">
-                        <div className="header-badge-icon bg-success bg-opacity-10 text-success">
-                            <i className="bi bi-person-plus-fill"></i>
-                        </div>
-                        <div>
-                            <h4>Cadastro de Paciente</h4>
-                            <small className="text-muted">Preencha os dados pessoais para liberar agendamentos</small>
+                        <div className="d-flex align-items-center gap-3">
+                            <div className="header-badge-icon bg-success bg-opacity-10 text-success">
+                                <i className="bi bi-person-plus-fill"></i>
+                            </div>
+                            <div>
+                                <h4>Cadastro de Paciente</h4>
+                                <small className="text-muted">Preencha os dados pessoais para liberar agendamentos</small>
+                            </div>
                         </div>
                     </div>
 
@@ -908,12 +1017,14 @@
                 return (
                     <section className="card-modern">
                         <div className="section-header">
-                            <div className="header-badge-icon bg-primary bg-opacity-10 text-primary">
-                                <i className="bi bi-bar-chart-line-fill"></i>
-                            </div>
-                            <div>
-                                <h4>Estatísticas da Clínica</h4>
-                                <small className="text-muted">Indicadores demográficos e volume de atendimentos</small>
+                            <div className="d-flex align-items-center gap-3">
+                                <div className="header-badge-icon bg-primary bg-opacity-10 text-primary">
+                                    <i className="bi bi-bar-chart-line-fill"></i>
+                                </div>
+                                <div>
+                                    <h4>Estatísticas da Clínica</h4>
+                                    <small className="text-muted">Indicadores demográficos e volume de atendimentos</small>
+                                </div>
                             </div>
                         </div>
                         
@@ -922,27 +1033,27 @@
                         ) : (
                             <>
                                 <div className="row g-3 mb-4">
-                                    <div className="col-sm-6 col-lg-3">
+                                    <div className="col-6 col-lg-3">
                                         <div className="p-3 rounded-3 border bg-light text-center h-100">
                                             <small className="text-muted d-block mb-1">Total de Pacientes</small>
                                             <span className="fs-4 fw-bold text-primary">{stats.total}</span>
                                         </div>
                                     </div>
-                                    <div className="col-sm-6 col-lg-3">
+                                    <div className="col-6 col-lg-3">
                                         <div className="p-3 rounded-3 border bg-light text-center h-100">
                                             <small className="text-muted d-block mb-1">Idade Média</small>
                                             <span className="fs-4 fw-bold text-dark">{stats.media} <small className="fs-6 fw-normal">anos</small></span>
                                         </div>
                                     </div>
-                                    <div className="col-sm-6 col-lg-3">
+                                    <div className="col-6 col-lg-3">
                                         <div className="p-3 rounded-3 border bg-light text-center h-100">
-                                            <small className="text-muted d-block mb-1">Paciente Mais Novo</small>
+                                            <small className="text-muted d-block mb-1">Mais Novo</small>
                                             <span className="fw-semibold text-success small">{stats.maisNovo}</span>
                                         </div>
                                     </div>
-                                    <div className="col-sm-6 col-lg-3">
+                                    <div className="col-6 col-lg-3">
                                         <div className="p-3 rounded-3 border bg-light text-center h-100">
-                                            <small className="text-muted d-block mb-1">Paciente Mais Velho</small>
+                                            <small className="text-muted d-block mb-1">Mais Velho</small>
                                             <span className="fw-semibold text-secondary small">{stats.maisVelho}</span>
                                         </div>
                                     </div>
@@ -963,14 +1074,12 @@
                                     <div className="col-md-6">
                                         <div className="p-3 rounded-4 border bg-white h-100">
                                             <h6 className="fw-bold text-center text-dark mb-3">Consultas por Especialista</h6>
-                                            <div style={{ maxWidth: '300px', margin: '0 auto' }}>
-                                                <ChartComponent 
-                                                    chartId="chartConsultas" 
-                                                    type="doughnut" 
-                                                    data={stats.chartConsultas} 
-                                                    options={{ responsive: true, plugins: { legend: { position: 'bottom' } } }}
-                                                />
-                                            </div>
+                                            <ChartComponent 
+                                                chartId="chartConsultas" 
+                                                type="doughnut" 
+                                                data={stats.chartConsultas} 
+                                                options={{ responsive: true, plugins: { legend: { position: 'bottom' } } }}
+                                            />
                                         </div>
                                     </div>
                                 </div>
@@ -983,12 +1092,14 @@
             const renderSearchPatient = () => (
                 <section className="card-modern">
                     <div className="section-header">
-                        <div className="header-badge-icon bg-warning bg-opacity-10 text-warning">
-                            <i className="bi bi-search"></i>
-                        </div>
-                        <div>
-                            <h4>Busca de Paciente</h4>
-                            <small className="text-muted">Localize rapidamente prontuários e documentos</small>
+                        <div className="d-flex align-items-center gap-3">
+                            <div className="header-badge-icon bg-warning bg-opacity-10 text-warning">
+                                <i className="bi bi-search"></i>
+                            </div>
+                            <div>
+                                <h4>Busca de Paciente</h4>
+                                <small className="text-muted">Localize rapidamente prontuários e documentos</small>
+                            </div>
                         </div>
                     </div>
 
@@ -1030,7 +1141,7 @@
                 const sortedPatients = getSortedPatients();
                 return (
                     <section className="card-modern">
-                        <div className="section-header justify-content-between">
+                        <div className="section-header">
                             <div className="d-flex align-items-center gap-3">
                                 <div className="header-badge-icon bg-info bg-opacity-10 text-info">
                                     <i className="bi bi-people-fill"></i>
@@ -1070,12 +1181,70 @@
                 );
             };
 
-            const renderScheduleForm = () => {
-                const availableHours = ["08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30"];
-                
-                return (
-                    <section className="card-modern">
-                        <div className="section-header">
+            /* Helper para exibir o texto selecionado nas caixas customizadas */
+            const selectedPatientObj = pacientes.find(p => String(p.id) === String(scheduleForm.pacienteId));
+            const selectedDoctorObj = DOCTORS.find(d => String(d.id) === String(scheduleForm.medicoId));
+
+            const renderCustomSelectFields = () => (
+                <>
+                    <div className="mb-3">
+                        <label className="form-label-custom">Paciente</label>
+                        <button 
+                            type="button" 
+                            className={`custom-select-trigger ${!selectedPatientObj ? 'placeholder-text' : ''}`}
+                            onClick={() => { setSelectorFilter(''); setActiveSelector('paciente'); }}
+                        >
+                            <span>
+                                {selectedPatientObj 
+                                    ? `${selectedPatientObj.nome} (Doc: ${selectedPatientObj.documento ? 'OK' : 'Faltando'} | Pgto: ${checkPaymentStatus(selectedPatientObj)})`
+                                    : 'Toque para selecionar o Paciente...'}
+                            </span>
+                            <i className="bi bi-ui-checks-grid text-primary"></i>
+                        </button>
+                    </div>
+
+                    <div className="mb-3">
+                        <label className="form-label-custom">Médico Especialista</label>
+                        <button 
+                            type="button" 
+                            className={`custom-select-trigger ${!selectedDoctorObj ? 'placeholder-text' : ''}`}
+                            onClick={() => setActiveSelector('medico')}
+                        >
+                            <span>
+                                {selectedDoctorObj 
+                                    ? `${selectedDoctorObj.nome} — ${selectedDoctorObj.especialidade}`
+                                    : 'Toque para selecionar o Médico...'}
+                            </span>
+                            <i className="bi bi-person-badge text-primary"></i>
+                        </button>
+                    </div>
+                    
+                    <div className="row">
+                        <div className="col-md-6 mb-3">
+                            <label className="form-label-custom">Data</label>
+                            <input type="date" className="form-control" name="data" value={scheduleForm.data} onChange={handleScheduleChange} required />
+                        </div>
+                        <div className="col-md-6 mb-3">
+                            <label className="form-label-custom">Horário</label>
+                            <button 
+                                type="button" 
+                                className={`custom-select-trigger ${!scheduleForm.horario ? 'placeholder-text' : ''}`}
+                                onClick={() => setActiveSelector('horario')}
+                            >
+                                <span>
+                                    {scheduleForm.horario ? `${scheduleForm.horario}` : 'Selecionar Horário...'}
+                                </span>
+                                <i className="bi bi-clock text-primary"></i>
+                            </button>
+                        </div>
+                    </div>
+                </>
+            );
+
+            const renderScheduleForm = () => (
+                <section className="card-modern">
+                    <div className="section-header">
+                        <div className="d-flex align-items-center gap-3">
                             <div className="header-badge-icon bg-primary bg-opacity-10 text-primary">
                                 <i className="bi bi-calendar-plus-fill"></i>
                             </div>
@@ -1084,63 +1253,27 @@
                                 <small className="text-muted">Agendamento regular sujeito a validação documental e financeira</small>
                             </div>
                         </div>
+                    </div>
 
-                        <form onSubmit={handleScheduleSubmit}>
-                            <div className="mb-3">
-                                <label className="form-label-custom">Paciente</label>
-                                <select className="form-select" name="pacienteId" value={scheduleForm.pacienteId} onChange={handleScheduleChange} required>
-                                    <option value="">Selecione o Paciente</option>
-                                    {pacientes.map(p => (
-                                        <option key={p.id} value={p.id}>{p.nome} (Doc: {p.documento ? 'OK' : 'Faltando'} | Pgto: {checkPaymentStatus(p)})</option>
-                                    ))}
-                                </select>
-                            </div>
+                    <form onSubmit={handleScheduleSubmit}>
+                        {renderCustomSelectFields()}
+                        
+                        <div className="mb-4">
+                            <label className="form-label-custom">Motivo / Sintomas</label>
+                            <textarea className="form-control" name="motivo" placeholder="Descreva o motivo da consulta..." value={scheduleForm.motivo} onChange={handleScheduleChange} required rows="2"></textarea>
+                        </div>
 
-                            <div className="mb-3">
-                                <label className="form-label-custom">Médico Especialista</label>
-                                <select className="form-select" name="medicoId" value={scheduleForm.medicoId} onChange={handleScheduleChange} required>
-                                    <option value="">Selecione o Médico</option>
-                                    {DOCTORS.map(d => (
-                                        <option key={d.id} value={d.id}>{d.nome} — {d.especialidade}</option>
-                                    ))}
-                                </select>
-                            </div>
-                            
-                            <div className="row">
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label-custom">Data da Consulta</label>
-                                    <input type="date" className="form-control" name="data" value={scheduleForm.data} onChange={handleScheduleChange} required />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label-custom">Horário</label>
-                                    <select className="form-select" name="horario" value={scheduleForm.horario} onChange={handleScheduleChange} required>
-                                        <option value="">Selecione o Horário</option> 
-                                        {availableHours.map(hour => (
-                                            <option key={hour} value={hour}>{hour}</option>
-                                        ))}
-                                    </select>
-                                </div>
-                            </div>
-                            
-                            <div className="mb-4">
-                                <label className="form-label-custom">Motivo / Sintomas</label>
-                                <textarea className="form-control" name="motivo" placeholder="Descreva o motivo da consulta..." value={scheduleForm.motivo} onChange={handleScheduleChange} required rows="2"></textarea>
-                            </div>
+                        <button type="submit" className="btn btn-medical w-100">
+                            <i className="bi bi-calendar-check me-2"></i>Confirmar Agendamento
+                        </button>
+                    </form>
+                </section>
+            );
 
-                            <button type="submit" className="btn btn-medical w-100">
-                                <i className="bi bi-calendar-check me-2"></i>Confirmar Agendamento
-                            </button>
-                        </form>
-                    </section>
-                );
-            };
-
-            const renderEmergencyForm = () => {
-                const availableHours = ["08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30"];
-                
-                return (
-                    <section className="card-modern border-danger border-opacity-25">
-                        <div className="section-header">
+            const renderEmergencyForm = () => (
+                <section className="card-modern border-danger border-opacity-25">
+                    <div className="section-header">
+                        <div className="d-flex align-items-center gap-3">
                             <div className="header-badge-icon bg-danger bg-opacity-10 text-danger">
                                 <i className="bi bi-heart-pulse-fill"></i>
                             </div>
@@ -1149,66 +1282,34 @@
                                 <small className="text-muted">Protocolo rápido: exige médico livre + (documento OU pagamento em dia)</small>
                             </div>
                         </div>
+                    </div>
 
-                        <form onSubmit={handleEmergencySubmit}>
-                            <div className="mb-3">
-                                <label className="form-label-custom">Paciente</label>
-                                <select className="form-select" name="pacienteId" value={scheduleForm.pacienteId} onChange={handleScheduleChange} required>
-                                    <option value="">Selecione o Paciente</option>
-                                    {pacientes.map(p => (
-                                        <option key={p.id} value={p.id}>{p.nome} (Doc: {p.documento ? 'OK' : 'Faltando'} | Pgto: {checkPaymentStatus(p)})</option>
-                                    ))}
-                                </select>
-                            </div>
+                    <form onSubmit={handleEmergencySubmit}>
+                        {renderCustomSelectFields()}
+                        
+                        <div className="mb-4">
+                            <label className="form-label-custom">Quadro Clínico / Motivo da Emergência</label>
+                            <textarea className="form-control" name="motivo" placeholder="Descreva a urgência..." value={scheduleForm.motivo} onChange={handleScheduleChange} required rows="2"></textarea>
+                        </div>
 
-                            <div className="mb-3">
-                                <label className="form-label-custom">Médico Plantonista</label>
-                                <select className="form-select" name="medicoId" value={scheduleForm.medicoId} onChange={handleScheduleChange} required>
-                                    <option value="">Selecione o Médico</option>
-                                    {DOCTORS.map(d => (
-                                        <option key={d.id} value={d.id}>{d.nome} — {d.especialidade}</option>
-                                    ))}
-                                </select>
-                            </div>
-                            
-                            <div className="row">
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label-custom">Data</label>
-                                    <input type="date" className="form-control" name="data" value={scheduleForm.data} onChange={handleScheduleChange} required />
-                                </div>
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label-custom">Horário</label>
-                                    <select className="form-select" name="horario" value={scheduleForm.horario} onChange={handleScheduleChange} required>
-                                        <option value="">Horário</option> 
-                                        {availableHours.map(hour => (
-                                            <option key={hour} value={hour}>{hour}</option>
-                                        ))}
-                                    </select>
-                                </div>
-                            </div>
-                            
-                            <div className="mb-4">
-                                <label className="form-label-custom">Quadro Clínico / Motivo da Emergência</label>
-                                <textarea className="form-control" name="motivo" placeholder="Descreva a urgência..." value={scheduleForm.motivo} onChange={handleScheduleChange} required rows="2"></textarea>
-                            </div>
-
-                            <button type="submit" className="btn btn-danger w-100 py-2 fw-semibold rounded-3">
-                                <i className="bi bi-exclamation-octagon-fill me-2"></i>Confirmar Atendimento de Emergência
-                            </button>
-                        </form>
-                    </section>
-                );
-            };
+                        <button type="submit" className="btn btn-danger w-100 py-2 fw-semibold rounded-3">
+                            <i className="bi bi-exclamation-octagon-fill me-2"></i>Confirmar Atendimento de Emergência
+                        </button>
+                    </form>
+                </section>
+            );
 
             const renderViewSchedule = () => (
                 <section className="card-modern">
                     <div className="section-header">
-                        <div className="header-badge-icon bg-secondary bg-opacity-10 text-secondary">
-                            <i className="bi bi-calendar-event-fill"></i>
-                        </div>
-                        <div>
-                            <h4>Consultas Agendadas ({consultas.length})</h4>
-                            <small className="text-muted">Cronograma ordenado por data e horário</small>
+                        <div className="d-flex align-items-center gap-3">
+                            <div className="header-badge-icon bg-secondary bg-opacity-10 text-secondary">
+                                <i className="bi bi-calendar-event-fill"></i>
+                            </div>
+                            <div>
+                                <h4>Consultas Agendadas ({consultas.length})</h4>
+                                <small className="text-muted">Cronograma ordenado por data e horário</small>
+                            </div>
                         </div>
                     </div>
 
@@ -1243,6 +1344,102 @@
                 </section>
             );
 
+            /* Pop-up Modal com Lista de Botões (Substitui <select> nativo) */
+            const renderSelectorPopup = () => {
+                if (!activeSelector) return null;
+
+                const availableHours = ["08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30"];
+                const filteredPatients = pacientes.filter(p => 
+                    p.nome.toLowerCase().includes(selectorFilter.toLowerCase()) ||
+                    p.documento.includes(selectorFilter)
+                );
+
+                return (
+                    <div className="selector-modal-backdrop" onClick={() => setActiveSelector(null)}>
+                        <div className="selector-modal-card" onClick={(e) => e.stopPropagation()}>
+                            <div className="p-3 border-bottom d-flex justify-content-between align-items-center bg-light">
+                                <h6 className="mb-0 fw-bold text-dark">
+                                    {activeSelector === 'paciente' && <><i className="bi bi-people-fill text-primary me-2"></i>Selecionar Paciente</>}
+                                    {activeSelector === 'medico' && <><i className="bi bi-person-badge-fill text-primary me-2"></i>Selecionar Médico</>}
+                                    {activeSelector === 'horario' && <><i className="bi bi-clock-fill text-primary me-2"></i>Selecionar Horário</>}
+                                </h6>
+                                <button type="button" className="btn-close" onClick={() => setActiveSelector(null)}></button>
+                            </div>
+
+                            {activeSelector === 'paciente' && (
+                                <div className="p-2 border-bottom bg-white">
+                                    <input 
+                                        type="text" 
+                                        className="form-control form-control-sm" 
+                                        placeholder="Filtrar paciente por nome..." 
+                                        value={selectorFilter}
+                                        onChange={(e) => setSelectorFilter(e.target.value)}
+                                    />
+                                </div>
+                            )}
+
+                            <div className="selector-options-list">
+                                {activeSelector === 'paciente' && filteredPatients.map(p => {
+                                    const isSelected = String(scheduleForm.pacienteId) === String(p.id);
+                                    const pgto = checkPaymentStatus(p);
+                                    return (
+                                        <button
+                                            key={p.id}
+                                            type="button"
+                                            className={`selector-option-btn ${isSelected ? 'selected' : ''}`}
+                                            onClick={() => selectOptionValue('pacienteId', String(p.id))}
+                                        >
+                                            <div>
+                                                <div className="fw-semibold">{p.nome}</div>
+                                                <small className="text-muted">Doc: {p.documento ? 'OK' : 'Faltando'} • Pgto: {pgto}</small>
+                                            </div>
+                                            {isSelected && <i className="bi bi-check-circle-fill"></i>}
+                                        </button>
+                                    );
+                                })}
+
+                                {activeSelector === 'medico' && DOCTORS.map(d => {
+                                    const isSelected = String(scheduleForm.medicoId) === String(d.id);
+                                    return (
+                                        <button
+                                            key={d.id}
+                                            type="button"
+                                            className={`selector-option-btn ${isSelected ? 'selected' : ''}`}
+                                            onClick={() => selectOptionValue('medicoId', String(d.id))}
+                                        >
+                                            <div>
+                                                <div className="fw-semibold">{d.nome}</div>
+                                                <small className="text-muted">{d.especialidade}</small>
+                                            </div>
+                                            {isSelected && <i className="bi bi-check-circle-fill"></i>}
+                                        </button>
+                                    );
+                                })}
+
+                                {activeSelector === 'horario' && (
+                                    <div className="row g-2">
+                                        {availableHours.map(hour => {
+                                            const isSelected = scheduleForm.horario === hour;
+                                            return (
+                                                <div key={hour} className="col-4">
+                                                    <button
+                                                        type="button"
+                                                        className={`selector-option-btn justify-content-center py-2 ${isSelected ? 'selected' : ''}`}
+                                                        onClick={() => selectOptionValue('horario', hour)}
+                                                    >
+                                                        <span>{hour}</span>
+                                                    </button>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                );
+            };
+
             let content;
             switch (view) {
                 case 'register': content = renderRegisterForm(); break;
@@ -1264,109 +1461,91 @@
                 case 'menu': default: content = renderHomeView(); break;
             }
 
-            /* Conteúdo Reutilizável do Menu (Sidebar Desktop + Offcanvas Mobile) */
-            const renderNavigationItems = () => (
-                <>
-                    <button className={`nav-menu-btn ${view === 'menu' ? 'active' : ''}`} onClick={() => handleNavigation('menu')}>
-                        <i className="bi bi-grid-1x2"></i> Dashboard
-                    </button>
-
-                    <div className="nav-section-label">Pacientes</div>
-                    <button className={`nav-menu-btn ${view === 'register' ? 'active' : ''}`} onClick={() => handleNavigation('register')}>
-                        <i className="bi bi-person-add text-success"></i> Novo Paciente
-                    </button>
-                    <button className={`nav-menu-btn ${view === 'list' ? 'active' : ''}`} onClick={() => handleNavigation('list')}>
-                        <i className="bi bi-people text-info"></i> Lista de Pacientes
-                    </button>
-                    <button className={`nav-menu-btn ${view === 'search' ? 'active' : ''}`} onClick={() => handleNavigation('search')}>
-                        <i className="bi bi-search text-warning"></i> Buscar Paciente
-                    </button>
-
-                    <div className="nav-section-label">Atendimento</div>
-                    <button className={`nav-menu-btn btn-emergency-nav ${view === 'emergency' ? 'active' : ''}`} onClick={() => handleNavigation('emergency')}>
-                        <i className="bi bi-heart-pulse"></i> Iniciar Emergência
-                    </button>
-                    <button className={`nav-menu-btn ${view === 'schedule' ? 'active' : ''}`} onClick={() => handleNavigation('schedule')}>
-                        <i className="bi bi-calendar-plus text-primary"></i> Agendar Consulta
-                    </button>
-                    <button className={`nav-menu-btn ${view === 'viewSchedule' ? 'active' : ''}`} onClick={() => handleNavigation('viewSchedule')}>
-                        <i className="bi bi-calendar-event text-secondary"></i> Ver Consultas
-                    </button>
-
-                    <div className="nav-section-label">Gestão</div>
-                    <button className={`nav-menu-btn ${view === 'payment' ? 'active' : ''}`} onClick={() => handleNavigation('payment')}>
-                        <i className="bi bi-cash-stack text-dark"></i> Gerenciar Pagamentos
-                    </button>
-                    <button className={`nav-menu-btn ${view === 'stats' ? 'active' : ''}`} onClick={() => handleNavigation('stats')}>
-                        <i className="bi bi-bar-chart-line text-primary"></i> Estatísticas
-                    </button>
-
-                    <div className="mt-auto pt-3 border-top">
-                        <button className="nav-menu-btn text-danger" onClick={() => handleNavigation('exit')}>
-                            <i className="bi bi-box-arrow-right"></i> Sair do Sistema
-                        </button>
-                    </div>
-                </>
-            );
-
             return (
-                <div className="app-wrapper">
-                    {/* Sidebar Fixa para Desktop */}
-                    <aside className="sidebar-desktop">
-                        <button className="brand-logo mb-3" onClick={() => handleNavigation('menu')}>
+                <div className="main-container">
+                    {/* Header Superior com Botão do Menu Pop-up */}
+                    <header className="app-topbar">
+                        <button className="brand-logo" onClick={() => handleNavigation('menu')}>
                             <div className="brand-icon-box">
                                 <i className="bi bi-plus-lg"></i>
                             </div>
                             <span>CLÍNICA VIDA+</span>
                         </button>
-                        {renderNavigationItems()}
-                    </aside>
 
-                    {/* Offcanvas para Telas Menores */}
-                    <nav className="offcanvas offcanvas-start" tabIndex="-1" id="offcanvasMenu" aria-labelledby="offcanvasMenuLabel">
-                        <div className="offcanvas-header border-bottom">
-                            <div className="d-flex align-items-center gap-2">
-                                <div className="brand-icon-box" style={{ width: '32px', height: '32px', fontSize: '1rem' }}>
-                                    <i className="bi bi-plus-lg"></i>
-                                </div>
-                                <h5 className="offcanvas-title fw-bold text-primary mb-0" id="offcanvasMenuLabel">CLÍNICA VIDA+</h5>
-                            </div>
-                            <button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                        </div>
-                        <div className="offcanvas-body d-flex flex-column">
-                            {renderNavigationItems()}
-                        </div>
-                    </nav>
-
-                    {/* Área Principal de Conteúdo */}
-                    <div className="main-content">
-                        {/* Header Mobile */}
-                        <header className="mobile-topbar d-flex d-lg-none justify-content-between align-items-center">
-                            <button className="brand-logo p-0" style={{ width: 'auto' }} onClick={() => handleNavigation('menu')}>
-                                <div className="brand-icon-box" style={{ width: '34px', height: '34px' }}>
-                                    <i className="bi bi-plus-lg"></i>
-                                </div>
-                                <span>CLÍNICA VIDA+</span>
-                            </button>
+                        <div className="d-flex align-items-center gap-2">
                             <button 
-                                className="btn btn-medical py-1 px-3" 
+                                className="btn btn-medical py-2 px-3 d-flex align-items-center gap-2" 
                                 type="button" 
-                                data-bs-toggle="offcanvas" 
-                                data-bs-target="#offcanvasMenu" 
-                                aria-controls="offcanvasMenu"
+                                onClick={() => setIsMenuOpen(true)}
                             >
-                                <i className="bi bi-list fs-4"></i>
+                                <i className="bi bi-list fs-5"></i>
+                                <span className="d-none d-sm-inline small fw-semibold">Menu</span>
                             </button>
-                        </header>
+                        </div>
+                    </header>
 
-                        {/* Feedback Visual (Erros e Sucessos) */}
-                        {feedback && (
-                            <div className={`alert ${feedback.includes('ERRO') ? 'alert-danger' : 'alert-success'} border-0 shadow-sm rounded-3 mb-4`} role="alert" dangerouslySetInnerHTML={{ __html: feedback }}>
-                            </div>
-                        )}
-                        
-                        {content}
-                    </div>
+                    {/* Menu Pop-up Lateral com Fundo Desfocado */}
+                    {isMenuOpen && (
+                        <div className="popup-backdrop" onClick={() => setIsMenuOpen(false)}>
+                            <nav className="popup-side-menu" onClick={(e) => e.stopPropagation()}>
+                                <div className="d-flex justify-content-between align-items-center pb-2 mb-2 border-bottom">
+                                    <span className="fw-bold text-primary small text-uppercase">Navegação</span>
+                                    <button type="button" className="btn-close btn-sm" onClick={() => setIsMenuOpen(false)}></button>
+                                </div>
+
+                                <button className={`nav-menu-btn ${view === 'menu' ? 'active' : ''}`} onClick={() => handleNavigation('menu')}>
+                                    <i className="bi bi-grid-1x2"></i> Dashboard
+                                </button>
+
+                                <div className="nav-section-label">Pacientes</div>
+                                <button className={`nav-menu-btn ${view === 'register' ? 'active' : ''}`} onClick={() => handleNavigation('register')}>
+                                    <i className="bi bi-person-add text-success"></i> Novo Paciente
+                                </button>
+                                <button className={`nav-menu-btn ${view === 'list' ? 'active' : ''}`} onClick={() => handleNavigation('list')}>
+                                    <i className="bi bi-people text-info"></i> Lista de Pacientes
+                                </button>
+                                <button className={`nav-menu-btn ${view === 'search' ? 'active' : ''}`} onClick={() => handleNavigation('search')}>
+                                    <i className="bi bi-search text-warning"></i> Buscar Paciente
+                                </button>
+
+                                <div className="nav-section-label">Atendimento</div>
+                                <button className={`nav-menu-btn btn-emergency-nav ${view === 'emergency' ? 'active' : ''}`} onClick={() => handleNavigation('emergency')}>
+                                    <i className="bi bi-heart-fill"></i> Emergência
+                                </button>
+                                <button className={`nav-menu-btn ${view === 'schedule' ? 'active' : ''}`} onClick={() => handleNavigation('schedule')}>
+                                    <i className="bi bi-calendar-plus text-primary"></i> Agendar Consulta
+                                </button>
+                                <button className={`nav-menu-btn ${view === 'viewSchedule' ? 'active' : ''}`} onClick={() => handleNavigation('viewSchedule')}>
+                                    <i className="bi bi-calendar-event text-secondary"></i> Ver Consultas
+                                </button>
+
+                                <div className="nav-section-label">Gestão</div>
+                                <button className={`nav-menu-btn ${view === 'payment' ? 'active' : ''}`} onClick={() => handleNavigation('payment')}>
+                                    <i className="bi bi-cash-stack text-dark"></i> Pagamentos
+                                </button>
+                                <button className={`nav-menu-btn ${view === 'stats' ? 'active' : ''}`} onClick={() => handleNavigation('stats')}>
+                                    <i className="bi bi-bar-chart-line text-primary"></i> Estatísticas
+                                </button>
+
+                                <div className="mt-2 pt-2 border-top">
+                                    <button className="nav-menu-btn text-danger mb-0" onClick={() => handleNavigation('exit')}>
+                                        <i className="bi bi-box-arrow-right"></i> Sair
+                                    </button>
+                                </div>
+                            </nav>
+                        </div>
+                    )}
+
+                    {/* Pop-up de Seleção Customizada (Pacientes, Médicos, Horários) */}
+                    {renderSelectorPopup()}
+
+                    {/* Feedback Visual (Erros e Sucessos) */}
+                    {feedback && (
+                        <div className={`alert ${feedback.includes('ERRO') ? 'alert-danger' : 'alert-success'} border-0 shadow-sm rounded-3 mb-4`} role="alert" dangerouslySetInnerHTML={{ __html: feedback }}>
+                        </div>
+                    )}
+                    
+                    {content}
                 </div>
             );
         }
